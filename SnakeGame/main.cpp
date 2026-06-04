@@ -36,7 +36,8 @@ SDL_Window* window;
 SDL_Renderer* renderer;
 
 int main_func() {
-    
+    Logger::setDelayLog(true);
+
     SDL_CreateWindowAndRenderer("Snake", 100, 100, NULL, &window, &renderer);
     
     srand(1);
@@ -51,6 +52,8 @@ int main_func() {
     Game game(lev);
     game.init(window, renderer, std::cout);
     game.start();
+
+    Logger::flush();
     
     // Logger::log_and_throw("", "");
     // Utils::clear_terminal();
@@ -96,11 +99,12 @@ int main_func() {
 
         
     // }
+    
     return 0;
 }
 int main() {
     try {
-        main_func();
+        return main_func();
     } catch (std::exception& e) {
         Logger::logAndThrow<Logger::SeeAbove>("main", e.what());
     }

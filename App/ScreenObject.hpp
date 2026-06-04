@@ -9,7 +9,7 @@
 #include <optional>
 #include "Polygon.hpp"
 
-namespace Display {
+namespace NS_display {
 
 
 
@@ -103,15 +103,15 @@ class ScreenObject {
         const SDL_Renderer* getRenderer() const { return renderer; }
         const Polygon* getPolygon() const { return polygon.get(); }
         const SDL_FPoint& getCentrePos() const { return polygon->getCentrePos(); }
-        const SDL_Color& getOutlineColor() const { return polygon->outline_color; }
-        const SDL_Color& getFillColor() const { return polygon->fill_color; }
+        const SDL_Color& getOutlineColor() const { return polygon->m_outline_color; }
+        const SDL_Color& getFillColor() const { return polygon->m_fill_color; }
 
         bool getIsChangeable() const { return is_changeable; }
 
         // setters
         void setCentrePos(const SDL_FPoint& new_centre_pos);
         void setPolygonNumOfSides(const size_t &new_num_of_sides);
-        void setPolygonVertices(const std::vector<Math::Vector2d>& new_vertices);
+        void setPolygonVertices(const std::vector<NS_math::Vector2d>& new_vertices);
         void setPolygon(const Polygon& new_polygon);
         void setPolygon(Polygon* new_polygon);
     
@@ -122,7 +122,7 @@ class ScreenObject {
 
         void setIsChangeable(bool new_is_changeable) { is_changeable = new_is_changeable; }
         
-        bool isInside(int x, int y) const;
+        bool isInside(float x, float y) const;
         bool isFocusedByMouse(const SDL_Event& event) const;
         bool isClickedByMouse(const SDL_Event& event) const;
 

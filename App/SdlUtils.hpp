@@ -7,6 +7,8 @@
 #include <SDL3/SDL_timer.h>
 #include <SDL3/SDL_events.h>
 
+#include "SdlOstreamOverloads.hpp"
+
 
 
 namespace SdlUtils {

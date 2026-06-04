@@ -52,10 +52,10 @@ class Game {
         std::unique_ptr<GameBoardObjects> game_board_objects = nullptr;
         unsigned int time_used_in_s = 0;
 
-        unsigned int snake_velocity_in_square_per_ks = 6000; // have to be < frame_rate*1000
+        unsigned int snake_velocity_in_square_per_ks = 3000; // have to be < frame_rate*1000
 
         unsigned int frame_num = 0;
-        const uint8_t FRAME_RATE = 60;
+        const uint8_t FRAME_RATE = 30;
         const NS_math::Fraction MICROS_PER_FRAME_FRACTION {(int)1000000, static_cast<int>(FRAME_RATE)}; // 1000000 microseconds in a second divided by frame rate
         const unsigned int MICROS_PER_FRAME = MICROS_PER_FRAME_FRACTION.floor(); // Convert to milliseconds
 

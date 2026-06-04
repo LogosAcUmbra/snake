@@ -7,10 +7,10 @@
 #include <memory>
 #include <vector>
 
-#include "Logger.hpp"
+#include "../Logger/Logger.hpp"
 #include "ScreenObject.hpp"
 
-namespace Display {
+namespace NS_display {
 
 class Screen {
 private:

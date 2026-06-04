@@ -7,10 +7,10 @@
 #include <string>
 #include <tuple>
 
-#include "Logger.hpp"
+#include "../Logger/Logger.hpp"
 #include "ColorConstants.hpp"
 
-using namespace snake;
+using namespace NS_display;
 
 
 Application::Application() {
@@ -40,7 +40,7 @@ Screen* Application::get_current_screen() {
 }
 
 void Application::init_sdl() {
-    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
+    if (!SDL_Init(SDL_INIT_VIDEO)) {
         log_and_throw<std::runtime_error>(
             "init_sdl", 
             "SDL could not initialize! SDL_Error: " + std::string(SDL_GetError())

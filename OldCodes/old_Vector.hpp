@@ -8,7 +8,7 @@
 #include "Utils.hpp"
 
 
-namespace Math {
+namespace NS_math {
 
 template <size_t Dimension>
 class Vector {

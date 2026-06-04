@@ -7,7 +7,7 @@
 #include "Screen.hpp"
 #include "Logger.hpp"
 
-namespace Display {
+namespace NS_display {
 
 class MainScreen : public Screen {
 private:

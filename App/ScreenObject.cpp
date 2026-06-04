@@ -1,6 +1,6 @@
 #include "ScreenObject.hpp"
 
-namespace Display {
+namespace NS_display {
 
 void ScreenObject::setBasics(
     const Polygon& p, 
@@ -27,7 +27,7 @@ void ScreenObject::setAll(
     const Polygon& show_p,
     const EventHandlerFuncPtrT& ehfp,
     const DrawFuncPtrT& df,
-    bool changeability = false
+    bool changeability
 ) {
     helperThrowIfNonChangeable("setAll");
     polygon = std::make_unique<Polygon>(p);
@@ -44,7 +44,7 @@ void ScreenObject::setPolygonNumOfSides(const size_t &new_num_of_sides) {
     helperThrowIfNonChangeable("setPolygonNumOfSides");
     polygon->setNumOfSides(new_num_of_sides);
 }
-void ScreenObject::setPolygonVertices(const std::vector<Vector2d> &vertices) {
+void ScreenObject::setPolygonVertices(const std::vector<NS_math::Vector2d> &vertices) {
     helperThrowIfNonChangeable("setPolygonVertices");
     polygon->setVertices(vertices);
 }
@@ -63,11 +63,11 @@ void ScreenObject::setPolygon(Polygon* new_polygon) {
 
 void ScreenObject::setOutlineColor(const SDL_Color& new_outline_color) { 
     helperThrowIfNonChangeable("setOutlineColor");
-    polygon->outline_color = new_outline_color;
+    polygon->m_outline_color = new_outline_color;
 }
 void ScreenObject::setFillColor(const SDL_Color& new_fill_color) { 
     helperThrowIfNonChangeable("setOutlineColor");
-    polygon->fill_color = new_fill_color; 
+    polygon->m_fill_color = new_fill_color; 
 }
 void ScreenObject::setVisibility(bool visible) { 
     helperThrowIfNonChangeable("setOutlineColor");
@@ -78,7 +78,7 @@ void ScreenObject::setClickability(bool clickable) {
     is_clickable = clickable; 
 }
 
-bool ScreenObject::isInside(int x, int y) const { 
+bool ScreenObject::isInside(float x, float y) const { 
     return polygon->isInside(x, y);
  }
 bool ScreenObject::isFocusedByMouse(const SDL_Event& event) const { 
@@ -98,8 +98,8 @@ bool ScreenObject::isClickedByMouse(const SDL_Event& event) const {
         return false;
     }
     if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
-        int x = event.button.x;
-        int y = event.button.y;
+        float x = event.button.x;
+        float y = event.button.y;
         if (polygon->isInside(x, y)) {
             log("isClickedByMouse", "clicked by mouse at (" + std::to_string(x) + ", " + std::to_string(y) + ")");
             return true;

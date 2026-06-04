@@ -119,7 +119,7 @@ void Game::run() {
         }
         if (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
-                return;
+                goto LABEL_RETURN;
             } else if (event.type == SDL_EVENT_KEY_DOWN) {
                 if (event.key.scancode == SDL_SCANCODE_W || event.key.scancode == SDL_SCANCODE_UP || event.key.key == SDLK_KP_8) {
                     start_moving();
@@ -144,6 +144,8 @@ void Game::run() {
                         player_direction = Vector2D::get_zero_vector();
                         restart();
                     }
+                } else if (event.key.scancode == SDL_SCANCODE_ESCAPE) {
+                    goto LABEL_RETURN;
                 }
             }
         }
@@ -179,6 +181,8 @@ void Game::run() {
         //     Logger::log_and_throw("", "stop");
         // } 
     }
+    LABEL_RETURN:
+    return;
 }
 
 

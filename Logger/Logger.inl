@@ -3,6 +3,8 @@
 
 
 #include "Logger.hpp"
+#include <string>
+#include <string_view>
 #include <type_traits>
 #include "../Utils/StringUtils.hpp"
 
@@ -39,18 +41,23 @@ template <typename ExceptionType>
 
 template <typename ExceptionT>
 void Logger::addTypeStringBond(const std::string& correspond_str) {
-    s_typeid_to_str_map[typeid(ExceptionT)] = correspond_str;
+    s_typeidToStrMap()[typeid(ExceptionT)] = correspond_str;
 }
 
 template <typename ExceptionT>
 std::string Logger::getCorrespondStrOfType() {
     std::type_index exceptionT_id (typeid(ExceptionT));
-    if (s_typeid_to_str_map.find(exceptionT_id) == s_typeid_to_str_map.end()) {
+    if (s_typeidToStrMap().find(exceptionT_id) == s_typeidToStrMap().end()) {
         return "UnknownExceptionType";
     }
-    return s_typeid_to_str_map[typeid(ExceptionT)];
+    return s_typeidToStrMap()[typeid(ExceptionT)];
 }
 
 
+template <typename T>
+T& Logger::getStaticInstance() {
+    static T instance;
+    return instance;
+}
 
 #endif // LOGGER_INL

@@ -11,10 +11,10 @@
 #include <stdexcept>
 #include <memory>
 
-#include "Logger.hpp"
+#include "../Logger/Logger.hpp"
 #include "Screen.hpp"
 
-namespace snake {
+namespace NS_display {
     class Application {
     private:
         std::map<std::string, std::unique_ptr<Screen>> screens;
@@ -47,7 +47,6 @@ namespace snake {
         void run(); // delegates to current_screen->run()
         ~Application();
 
-        void run();
     };
 
 } // namespace snake

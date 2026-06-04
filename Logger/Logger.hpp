@@ -2,6 +2,7 @@
 #define LOGGER_HPP
 
 #include <string>
+#include <string_view>
 #include <sstream>
 #include <stdexcept>
 #include <type_traits>
@@ -9,7 +10,6 @@
 #include <typeindex>
 #include <unordered_map>
 #include <mutex>
-
 
 
 class Logger {
@@ -36,17 +36,49 @@ public:
     };
 
 private:
+    struct ClassInitializer {
+        ClassInitializer();
+    };
+    static inline ClassInitializer s_initializer;
+private:
+    class LogBuffer {
+        private:
+            std::string m_data;
+            std::mutex m_mutex;
+        public:
+            LogBuffer();
+            std::string_view getData();
+            LogBuffer& append(std::string_view sv);
+            std::string pop();
+            // Caution: Please call finishDelayPop when u don't need the data anymore
+            std::string_view delayPop();
+            void finishDelayPop();
+            bool empty();
+    };
+    
+private:
+
     static inline std::mutex s_logtofile_mutex;
-    static inline std::mutex s_logtobuffer_mutex;
 
-    static inline std::stringstream s_havent_logged_logs;
+    static inline bool s_delay_log = false;
+    
+    static inline std::tm s_log_buffer_start_tm;
 
-    // Map from type_info to string for type names 
-    static std::unordered_map<std::type_index, std::string> s_typeid_to_str_map;
+    static inline double s_logfile_max_size = 1e8;
 
 private:
-    static std::unordered_map<std::type_index, std::string> initTypeidToStrMap();
+    template <typename T>
+    static T& getStaticInstance();
 
+    static LogBuffer& s_logBuffer();
+    // Map from type_info to string for type names
+    static std::unordered_map<std::type_index, std::string>& s_typeidToStrMap();
+
+private:
+    static void initTypeidToStrMap(std::unordered_map<std::type_index, std::string>& m);
+
+    // Private helper
+    static std::string helperFormatMsg(std::string_view where, std::string_view what, LogLevel lev, const std::tm *tm);
     // Private helper: log to file
     // thread safty held by using lock_guard
     static void helperLogToFile(std::string_view file_name, std::string_view message);
@@ -63,9 +95,7 @@ private:
 public:
 
     static inline LogLevel log_level_threshold = LogLevel::INFO;
-    static inline bool s_delay_log = false;
     static inline size_t s_num_of_indent_spaces = 4;
-    static inline double s_logfile_max_size = 5e6;
 
 public:
     // static void log(const std::string& where, const std::string& what, const LogLevel& lev, bool add_timestamp = true);
@@ -85,7 +115,7 @@ public:
     // template <typename ExceptionType = std::runtime_error>
     // [[noreturn]] static void logAndThrow(const std::stringstream& where, const std::stringstream& what);
 
-    static void logHaventLogged();
+    static void flush();
     static void setDelayLog(bool new_delay_log);
 
     template <typename ExceptionT>

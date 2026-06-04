@@ -1,3 +1,3 @@
 #include "Screen.hpp"
 
-using namespace Display;
+using namespace NS_display;
