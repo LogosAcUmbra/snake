@@ -1,11 +1,15 @@
 
 .vs
 .vscode
+.idea
+
 *.pdb
 *.exe
 *.ilk
 *.obj
 logs/
 build/
+cmake-build-debug/
+
 PreviousLogs/
 GameRecords/
